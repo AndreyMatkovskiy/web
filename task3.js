@@ -1,5 +1,5 @@
 function spinWords(text) {
-  const signs = ['.', ',', '!', '?', ':', ';', '…', '"', '»', ')', ']'];
+  const signs = ['.', ',', '!', '?', ':', ';', '"', ')', ']', '(', '[', '{', '}'];
   const words = text.split(' ');
 
   for (let i = 0; i < words.length; i++) {
