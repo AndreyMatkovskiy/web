@@ -1,0 +1,52 @@
+body {
+  margin: 0 8px;
+  font: 20px "Times New Roman", serif;
+  color: black;
+  background: white;
+}
+
+.list-item__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 49px;
+  padding: 0;
+}
+
+button.list-item__inner {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.list-item__arrow {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  transform: rotate(-90deg);
+}
+
+.list-item__folder {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.list-item__leaf {
+  padding-left: 36px;
+}
+
+.list-item__items {
+  display: none;
+  padding-left: 33px;
+}
+
+.list-item_open > .list-item__items {
+  display: block;
+}
+
+.list-item_open > .list-item__inner > .list-item__arrow {
+  transform: rotate(0deg);
+}
