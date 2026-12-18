@@ -1,4 +1,4 @@
-export const TicTacToe = {
+const TicTacToe = {
   // Элемент с полями в дом дереве
   el: null,
 
@@ -102,6 +102,15 @@ export const TicTacToe = {
    * @returns {boolean} - true если есть пустые блоки, false - если нет
    */
   checkHasEmptyBlocks() {
+    for (let row = 0; row < this.matrix.length; row++) {
+      for (let col = 0; col < this.matrix.length; col++) {
+        if (this.matrix[row][col] == null) {
+          return true
+        }
+      }
+    }
+
+    return false
   },
 
   /**
@@ -116,6 +125,15 @@ export const TicTacToe = {
    * Сброс данных и очищение дом дерева
    */
   restartGame() {
+    this.isGameEnd = false
+    this.isXTurn = true
+
+    this.boxes.forEach(box => {
+      this.setBlockValue(box, true)
+      this.setBlockDom(box, true)
+    })
+
+    this.onMove(this.isXTurn)
   },
   
   /**
@@ -148,6 +166,13 @@ export const TicTacToe = {
    * @param {boolean?} clear - если true - отчистить ячейку в матрице
    */
   setBlockValue(target, clear) {
+    const [row, col]  = this.getBlockPosition(target)
+
+    if (clear) {
+      this.matrix[row - 1][col - 1] = null
+    } else {
+      this.matrix[row - 1][col - 1] = this.getCurrentTurnValue()
+    }
   },
 
   /**
@@ -158,6 +183,11 @@ export const TicTacToe = {
    * @param {boolean?} clear - если true - отчистить target
    */
   setBlockDom(target, clear) {
+    if (clear) {
+      target.textContent = ''
+    } else {
+      target.textContent = this.getCurrentTurnValue()
+    }
   },
 
   /**
@@ -165,12 +195,14 @@ export const TicTacToe = {
    * @returns {string} Текущий ход 'X' или 'O'
    */
   getCurrentTurnValue() {
+    return this.isXTurn ? 'X' : 'O'
   },
 
   /**
    * Изменение текущего хода в данных
    */
   changeTurnValue() {
+    this.isXTurn = !this.isXTurn
   },
 
   /**
@@ -197,5 +229,6 @@ export const TicTacToe = {
    * Установить статус об окончании игры
    */
   setGameEndStatus() {
+    this.isGameEnd = true
   }
 }

@@ -1,5 +1,3 @@
-import {TicTacToe} from "./components/TicTacToe.js";
-
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init)
 } else {
