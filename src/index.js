@@ -204,6 +204,7 @@ const snake = {
     this.body = startBody;
     this.direction = direction;
     this.lastStepDirection = direction;
+    this.bodyLenght = 0; 
   },
 
   /**
@@ -240,7 +241,11 @@ const snake = {
    * Двигает змейку на один шаг.
    */
   makeStep() {
-    
+    const nextHeadPoint = this.getNextStepHeadPoint();
+    this.body.unshift(nextHeadPoint);
+    this.body.pop();
+
+    this.lastStepDirection = this.direction;
   },
 
   /**
@@ -561,7 +566,21 @@ const game = {
    * Отдает случайную не занятую точку на карте.
    * @return {{x: int, y: int}} Точку с координатами.
    */
-  getRandomFreeCoordinates() {},
+  getRandomFreeCoordinates() {
+    const cols = this.config.getColsCount();
+    const rows = this.config.getRowsCount();
+    
+    let point;
+
+    do {
+      point = {
+        x: Math.floor(Math.random() * cols),
+        y: Math.floor(Math.random() * rows)
+      };
+    } while (this.snake.isOnPoint(point) || this.food.isOnPoint(point));
+
+    return point;
+  },
 
   /**
    * Обработчик события нажатия на кнопку playButton.
@@ -629,7 +648,20 @@ const game = {
    * @param {string} direction Направление, которое проверяем.
    * @returns {boolean} true, если направление можно назначить змейке, иначе false.
    */
-  canSetDirection(direction) {},
+  canSetDirection(direction) {
+    const lastDirection = this.snake.getLastStepDirection();
+
+    if (direction === ""
+      || (lastDirection === "up" && direction === "down")
+      || (lastDirection === "down" && direction === "up")
+      || (lastDirection === "left" && direction === "right")
+      || (lastDirection === "right" && direction === "left")
+    ) {
+      return false;
+    }
+
+    return true;
+  },
 
   /**
    * Проверяем произошла ли победа, судим по очкам игрока (длине змейки).
@@ -643,7 +675,11 @@ const game = {
    * Проверяет возможен ли следующий шаг.
    * @returns {boolean} true если следующий шаг змейки возможен, false если шаг не может быть совершен.
    */
-  canMakeStep() {},
+  canMakeStep() {
+    const nextPoint = this.snake.getNextStepHeadPoint();
+
+    return !this.snake.isOnPoint(nextPoint);
+  },
 };
 
 // При загрузке страницы инициализируем игру.
